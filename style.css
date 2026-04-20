@@ -1,0 +1,164 @@
+:root {
+    --bg-color: #050505;
+    --neon-green: #0f0;
+    --neon-green-glow: #0fa;
+    --neon-pink: #f0f;
+    --glass-bg: rgba(10, 10, 10, 0.7);
+    --glass-border: rgba(0, 255, 0, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--neon-green);
+    font-family: 'Outfit', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    /* Diagonal Grid overlay for cyberpunk aesthetic */
+    background-image: 
+        linear-gradient(rgba(0, 255, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 0, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Glassmorphism utility base for UI Panels */
+.panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.1);
+    padding: 20px;
+    z-index: 10;
+}
+
+.panel.active {
+    display: flex;
+}
+
+#game-screen {
+    justify-content: flex-start;
+    padding: 20px;
+}
+
+.header {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-shadow: 0 0 5px var(--neon-green);
+}
+
+canvas {
+    background-color: #000;
+    border: 2px solid var(--neon-green);
+    box-shadow: 0 0 15px var(--neon-green-glow);
+    border-radius: 4px;
+}
+
+/* Modern Glitch Animation Effect */
+.glitch {
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    position: relative;
+    text-shadow: 0.05em 0 0 var(--neon-pink), -0.05em -0.05em 0 var(--neon-green);
+    animation: glitch 1s infinite alternate;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+@keyframes glitch {
+    0% {text-shadow: 0.05em 0 0 var(--neon-pink), -0.05em -0.05em 0 var(--neon-green);}
+    15% {text-shadow: -0.05em -0.025em 0 var(--neon-pink), 0.025em 0.025em 0 var(--neon-green);}
+    49% {text-shadow: -0.05em -0.025em 0 var(--neon-pink), 0.025em 0.025em 0 var(--neon-green);}
+    50% {text-shadow: 0.025em 0.05em 0 var(--neon-pink), 0.05em 0 0 var(--neon-green);}
+    99% {text-shadow: 0.025em 0.05em 0 var(--neon-pink), 0.05em 0 0 var(--neon-green);}
+    100% {text-shadow: -0.025em 0 0 var(--neon-pink), -0.025em -0.05em 0 var(--neon-green);}
+}
+
+/* Neon Glow Input Buttons */
+.neon-btn {
+    background: transparent;
+    color: var(--neon-green);
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    padding: 10px 30px;
+    border: 2px solid var(--neon-green);
+    border-radius: 5px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px var(--neon-green) inset, 0 0 10px var(--neon-green);
+    margin: 10px;
+}
+
+.neon-btn:hover {
+    background: var(--neon-green);
+    color: #000;
+    box-shadow: 0 0 20px var(--neon-green) inset, 0 0 20px var(--neon-green);
+}
+
+.neon-btn.alt {
+    color: var(--neon-pink);
+    border-color: var(--neon-pink);
+    box-shadow: 0 0 10px var(--neon-pink) inset, 0 0 10px var(--neon-pink);
+}
+
+.neon-btn.alt:hover {
+    background: var(--neon-pink);
+    color: #000;
+    box-shadow: 0 0 20px var(--neon-pink) inset, 0 0 20px var(--neon-pink);
+}
+
+.final-score-display {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 5px var(--neon-green);
+}
+
+#leaderboard-list {
+    list-style: none;
+    width: 80%;
+    margin-bottom: 20px;
+}
+
+#leaderboard-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid var(--glass-border);
+    font-size: 1.2rem;
+    text-shadow: 0 0 5px var(--neon-green);
+}

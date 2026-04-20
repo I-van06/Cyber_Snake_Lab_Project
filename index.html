@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Snake</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="panel active">
+            <h1 class="glitch" data-text="CYBER SNAKE">CYBER SNAKE</h1>
+            <button id="start-btn" class="neon-btn">INITIALIZE</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="panel">
+            <div class="header">
+                <div class="score-display">SCORE: <span id="current-score">0</span></div>
+                <div class="level-display">LEVEL: <span id="current-level">1</span></div>
+            </div>
+            <!-- HTML5 Canvas for the game board -->
+            <canvas id="game-canvas" width="400" height="400"></canvas>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="panel">
+            <h1 class="glitch" data-text="SYSTEM FAILURE">SYSTEM FAILURE</h1>
+            <div class="final-score-display">FINAL SCORE: <span id="final-score">0</span></div>
+            <div class="actions">
+                <button id="restart-btn" class="neon-btn">REBOOT</button>
+                <button id="view-leaderboard-btn" class="neon-btn alt">LEADERBOARD</button>
+            </div>
+        </div>
+
+        <!-- Leaderboard Screen -->
+        <div id="leaderboard-screen" class="panel">
+            <h2 class="glitch" data-text="TOP OPERATIVES">TOP OPERATIVES</h2>
+            <ul id="leaderboard-list"></ul>
+            <button id="back-btn" class="neon-btn alt">BACK TO SYSTEM</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
